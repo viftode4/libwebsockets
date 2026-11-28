@@ -1,0 +1,12 @@
+# bugs' target #5 (28 Nov). Maintainer TSan note (.agents/build-and-ctest.md:156): use clang, SSL off.
+# LWS_MAX_SMP defaults to 1 (CMakeLists-implied-options.txt:520), which would leave the -smp tests on one service thread: set 4.
+# DISABLE_WERROR=ON: clang 23 + SSL off trips -Wunused-variable (port_mqtt, api-test-compose-in-rx.c:45) under -Werror.
+# Contract: only lws_cancel_service() may be called from foreign threads; races where a foreign thread calls another lws_* API are test faults.
+name = "libwebsockets"
+repo = "https://github.com/warmcat/libwebsockets"
+commit = "4ceb3415f3f3090d52b9bf1ce1a85bb8f8d7c280"
+build = "cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DLWS_WITH_MINIMAL_EXAMPLES=1 -DLWS_WITH_HTTP3=0 -DLWS_WITH_SYS_SMD=1 -DLWS_WITH_SSL=OFF -DLWS_MAX_SMP=4 -DDISABLE_WERROR=ON -DCMAKE_C_FLAGS='-fsanitize=thread -g -O1' -DCMAKE_CXX_FLAGS='-fsanitize=thread -g -O1' -DCMAKE_EXE_LINKER_FLAGS=-fsanitize=thread -DCMAKE_SHARED_LINKER_FLAGS=-fsanitize=thread && cmake --build build -j2"
+test = "ctest --test-dir build --timeout 300 -j1 --output-on-failure"
+ctest_include = "api-test|smp"
+runs = 20
+timeout = 1800
