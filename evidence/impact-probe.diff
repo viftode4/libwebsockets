@@ -1,0 +1,78 @@
+diff --git a/lib/core/context.c b/lib/core/context.c
+index e61ce6391..6628fb612 100644
+--- a/lib/core/context.c
++++ b/lib/core/context.c
+@@ -23,6 +23,7 @@
+  */
+ 
+ #include "private-lib-core.h"
++void slime_probe_report(void); /* SLIME probe */
+ #include "lws_build_hash.h"
+ 
+ /* taken from git at make time, LWS_LIBRARY_VERSION is from configure time */
+@@ -2752,6 +2753,7 @@ lws_context_destroy(struct lws_context *context)
+ 	uint32_t nu;
+ #endif
+ 	int n;
++	slime_probe_report(); /* SLIME probe */
+ 
+ 	if (!context || context->inside_context_destroy)
+ 		return;
+diff --git a/lib/sansio/close.c b/lib/sansio/close.c
+index 8768202e7..6b047baa0 100644
+--- a/lib/sansio/close.c
++++ b/lib/sansio/close.c
+@@ -23,6 +23,7 @@
+  */
+ 
+ #include "private-lib-core.h"
++void slime_probe_closed(void *w, int cd); /* SLIME probe */
+ 
+ /*
+  * The user has already had the last word on this connection, or waived it:
+@@ -626,6 +627,7 @@ __lws_close_free_wsi(struct lws *wsi, enum lws_close_status reason,
+ 
+ 	if (!wsi)
+ 		return LWS_HPI_RET_WSI_ALREADY_DIED;
++	slime_probe_closed(wsi, (int)wsi->close_decided); /* SLIME probe */
+ 
+ 	lwsl_wsi_info(wsi, "caller: %s", caller);
+ 
+diff --git a/lib/system/async-dns/async-dns.c b/lib/system/async-dns/async-dns.c
+index 8f939e124..2974a0c5d 100644
+--- a/lib/system/async-dns/async-dns.c
++++ b/lib/system/async-dns/async-dns.c
+@@ -95,6 +95,25 @@ lws_adns_sock_from_opaque(lws_async_dns_t *dns, const void *opaque)
+  * still holding it take another at their next retry.
+  */
+ 
++
++/* ---- SLIME impact probe: LOCAL INSTRUMENTED COPY ONLY, not upstream code (santa, 29 Nov 2026) ---- */
++#include <pthread.h>
++#include <dirent.h>
++#include <unistd.h>
++static pthread_mutex_t slp_mu = PTHREAD_MUTEX_INITIALIZER;
++static void *slp_w[65536]; static int slp_n, slp_retired, slp_closed, slp_closed_cd0, slp_reported;
++void slime_probe_retired(void *w) { pthread_mutex_lock(&slp_mu); if (slp_n < 65536) slp_w[slp_n++] = w; slp_retired++; pthread_mutex_unlock(&slp_mu); }
++void slime_probe_closed(void *w, int cd) { int i; pthread_mutex_lock(&slp_mu);
++	for (i = 0; i < slp_n; i++) if (slp_w[i] == w) { slp_w[i] = slp_w[--slp_n]; slp_closed++; if (!cd) slp_closed_cd0++; break; }
++	pthread_mutex_unlock(&slp_mu); }
++void slime_probe_report(void) { DIR *d; struct dirent *e; char l[64], t[64]; int socks = 0; ssize_t n;
++	pthread_mutex_lock(&slp_mu); if (slp_reported++) { pthread_mutex_unlock(&slp_mu); return; }
++	if ((d = opendir("/proc/self/fd"))) { while ((e = readdir(d))) { snprintf(l, sizeof l, "/proc/self/fd/%s", e->d_name);
++		n = readlink(l, t, sizeof t - 1); if (n > 0) { t[n] = 0; if (!strncmp(t, "socket:", 7)) socks++; } } closedir(d); }
++	fprintf(stderr, "SLIMEPROBE retired=%d closed_after_retire=%d closed_with_close_decided_0=%d retired_not_closed_at_destroy=%d sockets_open_at_destroy=%d\n",
++		slp_retired, slp_closed, slp_closed_cd0, slp_n, socks);
++	pthread_mutex_unlock(&slp_mu); }
++/* ---- end probe ---- */
+ static void
+ lws_adns_sock_retire(lws_adns_sock_t *s)
+ {
+@@ -103,6 +122,7 @@ lws_adns_sock_retire(lws_adns_sock_t *s)
+ 
+ 	if (s->wsi) {
+ 		lws_set_opaque_user_data(s->wsi, NULL);
++		slime_probe_retired(s->wsi); /* SLIME probe */
+ 		lws_set_timeout(s->wsi, 1, LWS_TO_KILL_ASYNC);
+ 		s->wsi = NULL;
+ 	}

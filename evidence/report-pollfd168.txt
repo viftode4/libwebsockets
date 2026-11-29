@@ -1,0 +1,75 @@
+# from tsan-d0/runs/run_1/tsan.2405 (Actions run 46200371527, delay=0), paths relative to lws @4ceb341
+==================
+WARNING: ThreadSanitizer: data race (pid=2405)
+  Read of size 8 at 0x726800010040 by thread T2 (mutexes: write M0, write M1):
+    #0 _lws_change_pollfd lib/io/pollfd.c:168:11 (libwebsockets.so.23+0x14cbcc)
+    #1 __lws_change_pollfd lib/io/pollfd.c:692:8 (libwebsockets.so.23+0x14ec56)
+    #2 lws_io_want_write_pollfd lib/io/pollfd.c:747:9 (libwebsockets.so.23+0x14ec56)
+    #3 __lws_io_want_write lib/sansio/wsi.c:1044:9 (libwebsockets.so.23+0xfd7d4)
+    #4 lws_callback_on_writable lib/sansio/wsi.c:1147:6 (libwebsockets.so.23+0xfd7d4)
+    #5 __lws_async_dns_query lib/system/async-dns/async-dns.c:3182:2 (libwebsockets.so.23+0xe5631)
+    #6 lws_async_dns_query lib/system/async-dns/async-dns.c:3238:6 (libwebsockets.so.23+0xe5631)
+    #7 ask minimal-examples-lowlevel/api-tests/api-test-async-dns-smp/main.c:271:6 (lws-api-test-async-dns-smp+0xec8a7)
+    #8 sul_round_cb minimal-examples-lowlevel/api-tests/api-test-async-dns-smp/main.c:330:3 (lws-api-test-async-dns-smp+0xec8a7)
+    #9 __lws_sul_service_ripe lib/io/sorted-usec-list.c:123:3 (libwebsockets.so.23+0x152fc5)
+    #10 _lws_plat_service_tsi lib/plat/unix/unix-service.c:136:7 (libwebsockets.so.23+0x2db44)
+    #11 lws_service_tsi lib/io/service.c:2156:6 (libwebsockets.so.23+0x152d25)
+    #12 service_thread minimal-examples-lowlevel/api-tests/api-test-async-dns-smp/main.c:517:25 (lws-api-test-async-dns-smp+0xecd83)
+
+  Previous write of size 8 at 0x726800010040 by thread T3:
+    #0 user_callback_handle_rxflow lib/sansio/wsi.c:982:30 (libwebsockets.so.23+0xfd66f)
+    #1 rops_rx_raw_skt lib/sansio/raw-skt/ops-raw-skt.c:113:6 (libwebsockets.so.23+0x13e9c6)
+    #2 lws_rx_pump lib/io/service.c:778:7 (libwebsockets.so.23+0x150a22)
+    #3 lws_rx_stage lib/io/service.c:1261:12 (libwebsockets.so.23+0x152498)
+    #4 _lws_service_fd_tsi lib/io/service.c:1915:10 (libwebsockets.so.23+0x150fe1)
+    #5 lws_service_fd_tsi lib/io/service.c:2015:8 (libwebsockets.so.23+0x150fe1)
+    #6 _lws_plat_service_forced_tsi lib/plat/unix/unix-service.c:51:7 (libwebsockets.so.23+0x2d8b4)
+    #7 _lws_plat_service_tsi lib/plat/unix/unix-service.c:278:7 (libwebsockets.so.23+0x2dd68)
+    #8 lws_service_tsi lib/io/service.c:2156:6 (libwebsockets.so.23+0x152d25)
+    #9 service_thread minimal-examples-lowlevel/api-tests/api-test-async-dns-smp/main.c:517:25 (lws-api-test-async-dns-smp+0xecd83)
+
+  Location is heap block of size 1536 at 0x72680000fc00 allocated by thread T3:
+    #0 realloc <null> (lws-api-test-async-dns-smp+0x646bb)
+    #1 _realloc lib/core/alloc.c:536:17 (libwebsockets.so.23+0x36cda)
+    #2 lws_zalloc lib/core/alloc.c:648:14 (libwebsockets.so.23+0x36f4d)
+    #3 __lws_wsi_create_with_role lib/sansio/wsi.c:841:8 (libwebsockets.so.23+0xfcd35)
+    #4 lws_create_new_server_wsi lib/sansio/wsi.c:3084:12 (libwebsockets.so.23+0x102bdb)
+    #5 __lws_adopt_descriptor_vhost1 lib/io/adopt.c:62:12 (libwebsockets.so.23+0x153baa)
+    #6 lws_create_adopt_udp_tsi lib/io/adopt.c:1244:8 (libwebsockets.so.23+0x154699)
+    #7 lws_create_adopt_udp lib/io/adopt.c:1420:9 (libwebsockets.so.23+0x1554a3)
+    #8 lws_adns_sock_create lib/system/async-dns/async-dns.c:190:8 (libwebsockets.so.23+0xdfbab)
+    #9 lws_adns_sock_get lib/system/async-dns/async-dns.c:247:7 (libwebsockets.so.23+0xdfbab)
+    #10 lws_adns_q_sock_add lib/system/async-dns/async-dns.c:259:23 (libwebsockets.so.23+0xdfbab)
+    #11 lws_adns_q_socks_bind lib/system/async-dns/async-dns.c:379:6 (libwebsockets.so.23+0xdf6af)
+    #12 __lws_async_dns_query lib/system/async-dns/async-dns.c:3134:15 (libwebsockets.so.23+0xe52ee)
+    #13 lws_async_dns_query lib/system/async-dns/async-dns.c:3238:6 (libwebsockets.so.23+0xe52ee)
+    #14 ask minimal-examples-lowlevel/api-tests/api-test-async-dns-smp/main.c:271:6 (lws-api-test-async-dns-smp+0xec6c7)
+    #15 sul_round_cb minimal-examples-lowlevel/api-tests/api-test-async-dns-smp/main.c:320:3 (lws-api-test-async-dns-smp+0xec6c7)
+    #16 __lws_sul_service_ripe lib/io/sorted-usec-list.c:123:3 (libwebsockets.so.23+0x152fc5)
+    #17 lws_service_adjust_timeout lib/io/service.c:437:7 (libwebsockets.so.23+0x150289)
+    #18 _lws_plat_service_tsi lib/plat/unix/unix-service.c:153:7 (libwebsockets.so.23+0x2dbaf)
+    #19 lws_service_tsi lib/io/service.c:2156:6 (libwebsockets.so.23+0x152d25)
+    #20 service_thread minimal-examples-lowlevel/api-tests/api-test-async-dns-smp/main.c:517:25 (lws-api-test-async-dns-smp+0xecd83)
+
+  Mutex M0 (0x72ac00000fc8) created at:
+    #0 pthread_mutex_init <null> (lws-api-test-async-dns-smp+0x67e30)
+    #1 lws_mutex_refcount_init lib/core/libwebsockets.c:1910:2 (libwebsockets.so.23+0x42897)
+    #2 lws_create_context lib/core/context.c:1372:2 (libwebsockets.so.23+0x3a154)
+    #3 main minimal-examples-lowlevel/api-tests/api-test-async-dns-smp/main.c:584:12 (lws-api-test-async-dns-smp+0xebaa3)
+
+  Mutex M1 (0x72ac000003a8) created at:
+    #0 pthread_mutex_init <null> (lws-api-test-async-dns-smp+0x67e30)
+    #1 lws_mutex_refcount_init lib/core/libwebsockets.c:1910:2 (libwebsockets.so.23+0x42897)
+    #2 lws_pt_mutex_init lib/core-net/private-lib-core-net.h:1738:2 (libwebsockets.so.23+0x3ab83)
+    #3 lws_create_context lib/core/context.c:1753:3 (libwebsockets.so.23+0x3ab83)
+    #4 main minimal-examples-lowlevel/api-tests/api-test-async-dns-smp/main.c:584:12 (lws-api-test-async-dns-smp+0xebaa3)
+
+  Thread T2 (tid=2408, running) created by main thread at:
+    #0 pthread_create <null> (lws-api-test-async-dns-smp+0x6642e)
+    #1 main minimal-examples-lowlevel/api-tests/api-test-async-dns-smp/main.c:620:7 (lws-api-test-async-dns-smp+0xebd63)
+
+  Thread T3 (tid=2409, running) created by main thread at:
+    #0 pthread_create <null> (lws-api-test-async-dns-smp+0x6642e)
+    #1 main minimal-examples-lowlevel/api-tests/api-test-async-dns-smp/main.c:620:7 (lws-api-test-async-dns-smp+0xebd63)
+
+SUMMARY: ThreadSanitizer: data race lib/io/pollfd.c:168:11 in _lws_change_pollfd

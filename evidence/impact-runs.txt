@@ -1,0 +1,62 @@
+bin bi/bin/lws-api-test-async-dns-smp
+variant[] run 1 exit 0 SLIMEPROBE retired=182 closed_after_retire=182 closed_with_close_decided_0=182 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 2 exit 0 SLIMEPROBE retired=337 closed_after_retire=337 closed_with_close_decided_0=337 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 3 exit 0 SLIMEPROBE retired=302 closed_after_retire=302 closed_with_close_decided_0=302 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 4 exit 0 SLIMEPROBE retired=240 closed_after_retire=240 closed_with_close_decided_0=240 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 5 exit 0 SLIMEPROBE retired=325 closed_after_retire=325 closed_with_close_decided_0=325 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 6 exit 0 SLIMEPROBE retired=249 closed_after_retire=249 closed_with_close_decided_0=249 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 7 exit 0 SLIMEPROBE retired=271 closed_after_retire=271 closed_with_close_decided_0=271 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 8 exit 0 SLIMEPROBE retired=267 closed_after_retire=267 closed_with_close_decided_0=267 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 9 exit 0 SLIMEPROBE retired=252 closed_after_retire=252 closed_with_close_decided_0=252 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 10 exit 0 SLIMEPROBE retired=241 closed_after_retire=241 closed_with_close_decided_0=241 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 11 exit 0 SLIMEPROBE retired=277 closed_after_retire=277 closed_with_close_decided_0=277 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 12 exit 0 SLIMEPROBE retired=287 closed_after_retire=287 closed_with_close_decided_0=287 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 13 exit 0 SLIMEPROBE retired=267 closed_after_retire=267 closed_with_close_decided_0=267 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 14 exit 0 SLIMEPROBE retired=314 closed_after_retire=314 closed_with_close_decided_0=314 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 15 exit 0 SLIMEPROBE retired=327 closed_after_retire=327 closed_with_close_decided_0=327 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 16 exit 0 SLIMEPROBE retired=317 closed_after_retire=317 closed_with_close_decided_0=317 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 17 exit 0 SLIMEPROBE retired=256 closed_after_retire=256 closed_with_close_decided_0=256 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 18 exit 0 SLIMEPROBE retired=291 closed_after_retire=291 closed_with_close_decided_0=291 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 19 exit 0 SLIMEPROBE retired=312 closed_after_retire=312 closed_with_close_decided_0=312 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[] run 20 exit 0 SLIMEPROBE retired=292 closed_after_retire=292 closed_with_close_decided_0=292 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 1 exit 0 SLIMEPROBE retired=116 closed_after_retire=116 closed_with_close_decided_0=116 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 2 exit 0 SLIMEPROBE retired=127 closed_after_retire=127 closed_with_close_decided_0=127 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 3 exit 0 SLIMEPROBE retired=113 closed_after_retire=113 closed_with_close_decided_0=113 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 4 exit 0 SLIMEPROBE retired=129 closed_after_retire=129 closed_with_close_decided_0=129 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 5 exit 0 SLIMEPROBE retired=173 closed_after_retire=173 closed_with_close_decided_0=173 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 6 exit 0 SLIMEPROBE retired=161 closed_after_retire=161 closed_with_close_decided_0=161 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 7 exit 0 SLIMEPROBE retired=121 closed_after_retire=121 closed_with_close_decided_0=121 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 8 exit 0 SLIMEPROBE retired=129 closed_after_retire=129 closed_with_close_decided_0=129 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 9 exit 0 SLIMEPROBE retired=143 closed_after_retire=143 closed_with_close_decided_0=143 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 10 exit 0 SLIMEPROBE retired=121 closed_after_retire=121 closed_with_close_decided_0=121 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 11 exit 0 SLIMEPROBE retired=198 closed_after_retire=198 closed_with_close_decided_0=198 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 12 exit 0 SLIMEPROBE retired=140 closed_after_retire=140 closed_with_close_decided_0=140 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 13 exit 0 SLIMEPROBE retired=136 closed_after_retire=136 closed_with_close_decided_0=136 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 14 exit 0 SLIMEPROBE retired=129 closed_after_retire=129 closed_with_close_decided_0=129 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 15 exit 0 SLIMEPROBE retired=129 closed_after_retire=129 closed_with_close_decided_0=129 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 16 exit 0 SLIMEPROBE retired=134 closed_after_retire=134 closed_with_close_decided_0=134 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 17 exit 0 SLIMEPROBE retired=170 closed_after_retire=170 closed_with_close_decided_0=170 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 18 exit 0 SLIMEPROBE retired=150 closed_after_retire=150 closed_with_close_decided_0=150 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 19 exit 0 SLIMEPROBE retired=91 closed_after_retire=91 closed_with_close_decided_0=91 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--fd-limit-per-thread 256] run 20 exit 0 SLIMEPROBE retired=129 closed_after_retire=129 closed_with_close_decided_0=129 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 1 exit 0 SLIMEPROBE retired=283 closed_after_retire=283 closed_with_close_decided_0=283 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 2 exit 0 SLIMEPROBE retired=246 closed_after_retire=246 closed_with_close_decided_0=246 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 3 exit 0 SLIMEPROBE retired=235 closed_after_retire=235 closed_with_close_decided_0=235 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 4 exit 0 SLIMEPROBE retired=272 closed_after_retire=272 closed_with_close_decided_0=272 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 5 exit 0 SLIMEPROBE retired=297 closed_after_retire=297 closed_with_close_decided_0=297 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 6 exit 0 SLIMEPROBE retired=241 closed_after_retire=241 closed_with_close_decided_0=241 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 7 exit 0 SLIMEPROBE retired=287 closed_after_retire=287 closed_with_close_decided_0=287 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 8 exit 0 SLIMEPROBE retired=256 closed_after_retire=256 closed_with_close_decided_0=256 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 9 exit 0 SLIMEPROBE retired=272 closed_after_retire=272 closed_with_close_decided_0=272 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 10 exit 0 SLIMEPROBE retired=287 closed_after_retire=287 closed_with_close_decided_0=287 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 11 exit 0 SLIMEPROBE retired=240 closed_after_retire=240 closed_with_close_decided_0=240 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 12 exit 0 SLIMEPROBE retired=267 closed_after_retire=267 closed_with_close_decided_0=267 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 13 exit 0 SLIMEPROBE retired=270 closed_after_retire=270 closed_with_close_decided_0=270 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 14 exit 0 SLIMEPROBE retired=232 closed_after_retire=232 closed_with_close_decided_0=232 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 15 exit 0 SLIMEPROBE retired=250 closed_after_retire=250 closed_with_close_decided_0=250 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 16 exit 0 SLIMEPROBE retired=282 closed_after_retire=282 closed_with_close_decided_0=282 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 17 exit 0 SLIMEPROBE retired=264 closed_after_retire=264 closed_with_close_decided_0=264 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 18 exit 0 SLIMEPROBE retired=246 closed_after_retire=246 closed_with_close_decided_0=246 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 19 exit 0 SLIMEPROBE retired=254 closed_after_retire=254 closed_with_close_decided_0=254 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+variant[--stall] run 20 exit 0 SLIMEPROBE retired=262 closed_after_retire=262 closed_with_close_decided_0=262 retired_not_closed_at_destroy=0 sockets_open_at_destroy=4
+ALLDONE

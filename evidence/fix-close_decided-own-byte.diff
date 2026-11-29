@@ -1,0 +1,18 @@
+diff --git a/lib/core-net/private-lib-core-net.h b/lib/core-net/private-lib-core-net.h
+index 9ea1296bb..68c5cb075 100644
+--- a/lib/core-net/private-lib-core-net.h
++++ b/lib/core-net/private-lib-core-net.h
+@@ -1439,9 +1439,12 @@ struct lws {
+ #endif
+ 	unsigned int			cache_secs;
+ 	int				close_cause_arg; /* errno, timeout... */
++	uint8_t				close_decided; /* LWS_TO_KILL_ASYNC set: its own byte, since
++						 * async-dns retires a resolver wsi from
++						 * another pt while its own pt writes the
++						 * bitfields below */
+ 
+ 
+-	unsigned int			close_decided:1; /* LWS_TO_KILL_ASYNC set */
+ 	unsigned int			mux_substream:1;
+ 	/*
+ 	 * lws' own, carrying nothing the user asked for, so it has nothing to
